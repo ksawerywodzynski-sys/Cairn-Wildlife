@@ -12,7 +12,7 @@
     "build": "electron-vite build && node ../../scripts/write-third-party-licences.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test:app": "pnpm run build && playwright test",
-    "installer": "pnpm run build && electron-builder --win --x64"
+    "installer": "pnpm run build && electron-builder --win --x64 --publish never"
   },
   "devDependencies": {
     "@cairn/core": "workspace:*",

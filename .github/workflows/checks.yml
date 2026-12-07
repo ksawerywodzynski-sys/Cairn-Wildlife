@@ -1,0 +1,58 @@
+# The automatic checks. They run on every pull request and on main.
+# Linux: formatting and lint, type checks, all logic tests and the licence check.
+# Windows: the app build, the click-through tests and the Windows installer.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Lint, types, tests and licences (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: pnpm
+      # --ignore-scripts skips downloading Electron, which these checks don't need.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm licence-check
+
+  windows:
+    name: App build, app tests and installer (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:app
+      - run: pnpm installer
+      # The installer can be downloaded from the run's page on GitHub for 14 days.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fieldfare-lab-installer
+          path: apps/fieldfare/release/*.exe
+          if-no-files-found: error
+          retention-days: 14
