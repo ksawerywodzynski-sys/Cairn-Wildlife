@@ -1,0 +1,24 @@
+# Store text files with LF line endings, so Windows and Mac copies match.
+* text=auto eol=lf
+
+# Windows command scripts need CRLF line endings to run.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Pictures, fonts and other binary files: never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+
+# Golden data is stored exactly as it came from the field: no line-ending changes.
+test-data/golden/** -text

@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm runs no install scripts by default. electron-winstaller's script is for a
+# different installer type than the one Cairn builds, so it stays switched off.
+ignoredBuiltDependencies:
+  - electron-winstaller

@@ -1,0 +1,77 @@
+/* Colours come only from the theme variables set by @cairn/ui (--cairn-*). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cairn-background);
+  color: var(--cairn-text);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+}
+
+.app h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.secondary {
+  color: var(--cairn-secondary-text);
+}
+
+.panel {
+  max-width: 560px;
+  padding: 16px;
+  background: var(--cairn-panel);
+  border: 1px solid var(--cairn-border);
+  border-radius: 6px;
+}
+
+label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+select {
+  font: inherit;
+  color: var(--cairn-text);
+  background: var(--cairn-raised);
+  border: 1px solid var(--cairn-strong-border);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cairn-accent);
+  outline-offset: 2px;
+}
+
+/* Transitions use --cairn-motion, which drops to 0 when the system asks for reduced motion. */
+:root {
+  --cairn-motion: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cairn-motion: 0ms;
+  }
+}
