@@ -47,7 +47,9 @@ window never navigates to another page. A Playwright test checks these settings.
 
 ## Notes
 
-- Electron 45 downloads its program the first time it runs, not during install.
+- Electron 45 no longer downloads its program during install, and electron-vite needs it
+  before it starts. Fieldfare Lab's `postinstall` script runs `install-electron`, so
+  `pnpm install` downloads it (about 100 MB, once; later installs skip it).
 - `pnpm` runs no package install scripts unless they are allowed in `pnpm-workspace.yaml`.
 - Biome formats and checks code and JSON only, never Markdown: its Markdown formatter
   changes the exported plan copies and breaks the header of agent and command files. It

@@ -36,7 +36,7 @@ Type these in a terminal in the project folder.
 | `pnpm build` | Builds the app into `apps/fieldfare/out/`. |
 | `pnpm installer` | Builds a Windows installer into `apps/fieldfare/release/`. Run it on Windows. |
 
-The first time a command starts Electron, it downloads the Electron program (about 100 MB).
+The first `pnpm install` also downloads the Electron program (about 100 MB).
 
 ## How the folder is laid out
 
