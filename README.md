@@ -32,8 +32,8 @@ Type these in a terminal in the project folder.
 | `pnpm format` | Fixes code formatting. |
 | `pnpm lint` | Checks formatting and common mistakes without changing anything. |
 | `pnpm typecheck` | Checks that the code's types fit together. |
-| `pnpm licence-check` | Checks that every package's licence lets Cairn be sold. |
-| `pnpm build` | Builds the app into `apps/fieldfare/out/`. |
+| `pnpm licence-check` | Checks that every installed package's licence lets Cairn be sold. Accepted exceptions, each with its reason, are listed in `scripts/check-licences.mjs`. |
+| `pnpm build` | Builds the app into `apps/fieldfare/out/`, with `THIRD-PARTY-LICENSES.txt` listing every package bundled inside it and its licence. |
 | `pnpm installer` | Builds a Windows installer into `apps/fieldfare/release/`. Run it on Windows. |
 
 The first `pnpm install` also downloads the Electron program (about 100 MB).

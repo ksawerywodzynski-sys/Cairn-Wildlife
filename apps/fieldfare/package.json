@@ -9,10 +9,10 @@
   "scripts": {
     "postinstall": "install-electron",
     "dev": "electron-vite dev",
-    "build": "electron-vite build",
+    "build": "electron-vite build && node ../../scripts/write-third-party-licences.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test:app": "electron-vite build && playwright test",
-    "installer": "electron-vite build && electron-builder --win --x64"
+    "test:app": "pnpm run build && playwright test",
+    "installer": "pnpm run build && electron-builder --win --x64"
   },
   "devDependencies": {
     "@cairn/core": "workspace:*",
