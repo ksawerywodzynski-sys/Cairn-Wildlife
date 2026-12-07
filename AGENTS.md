@@ -141,7 +141,8 @@ case-insensitive. File and folder names may contain spaces and non-English lette
 ## Don't
 
 - Don't read `.env` files or anything holding passwords or keys.
-- Don't push to GitHub, merge pull requests or delete files without asking.
+- Push your work to GitHub without asking, once `pnpm check` passes. Never force-push.
+- Don't merge pull requests, change `main` directly or delete files without asking.
 - Don't turn off a test, a type check or a lint rule to make something pass. Fix the cause,
   or explain why and ask.
 - Don't add network calls, analytics or AI features that no spec asks for.

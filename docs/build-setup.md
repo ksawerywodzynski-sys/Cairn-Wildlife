@@ -220,8 +220,8 @@ You are setting up the code repository for Cairn in the current folder, for an o
 2. **Rules.** Create AGENTS.md word for word from the box "The rules (AGENTS.md)" below, and CLAUDE.md containing only the line `@AGENTS.md`.
 3. **Templates.** Create docs/specs/TEMPLATE.md word for word from its box below. Create test-data/golden/README.md, explaining in plain words how the owner adds a dataset: one folder per feature, one folder per dataset, the input files exactly as they come from the field, and an answers.csv with the columns question, answer, unit and how I worked it out. Add `scripts/check-licences.mjs`, which fails when an installed package's licence isn't permissive (GPL, AGPL, SSPL, non-commercial or unknown) and lists accepted exceptions with a reason, such as a build tool whose code never ships in the apps. Fonts under the SIL Open Font Licence (OFL-1.1), such as IBM Plex, are allowed. Add a second script that writes a third-party licences file, listing every bundled package with its licence text, for the About screen and the installers.
 4. **Safety settings.** In `.claude/settings.json`, shared in the repository:
-   - Allowed without asking: pnpm scripts; git status, diff, log, show, add, commit, branch and switch; gh pr view, checks and list; gh run list and view. Write each rule for both the Bash and the PowerShell tool, because on Windows either may run commands.
-   - Ask first: adding, removing or updating packages, pnpm dlx, git push, reset, clean and rebase, gh pr create and merge, gh repo, and deleting files.
+   - Allowed without asking: pnpm scripts; git status, diff, log, show, add, commit, branch, switch and push (except force-pushing and pushing to main); gh pr view, checks and list; gh run list and view. Write each rule for both the Bash and the PowerShell tool, because on Windows either may run commands.
+   - Ask first: adding, removing or updating packages, pnpm dlx, force-pushing or pushing to main, git reset, clean and rebase, gh pr create and merge, gh repo, and deleting files.
    - Never: reading or editing .env files, or editing anything in test-data/golden/.
    - Three hooks, written as small Node scripts in `.claude/hooks/` so they work on Windows and later on a Mac. Before any edit or command: block anything that would change test-data/golden/, with a clear message. After each edit: format the file with Biome, code and JSON only and never Markdown (Biome's Markdown formatter breaks the header of agent and command files), and never block. When Claude is about to stop: run `pnpm check` and make it fix failures first, unless the hook input says a stop hook is already active, so it can't loop forever.
    - Exclude `.claude/**/*.md` and `test-data/golden` from Biome.
@@ -374,7 +374,8 @@ case-insensitive. File and folder names may contain spaces and non-English lette
 ## Don't
 
 - Don't read `.env` files or anything holding passwords or keys.
-- Don't push to GitHub, merge pull requests or delete files without asking.
+- Push your work to GitHub without asking, once `pnpm check` passes. Never force-push.
+- Don't merge pull requests, change `main` directly or delete files without asking.
 - Don't turn off a test, a type check or a lint rule to make something pass. Fix the cause,
   or explain why and ask.
 - Don't add network calls, analytics or AI features that no spec asks for.
@@ -579,7 +580,8 @@ plain sentences. **Stop and wait** where it says so.
    - how to try it: run `pnpm dev`, then the exact clicks and which real files to use;
    - what to try in order to break it;
    - which golden data would make the tests stronger.
-   Don't push. When the owner is happy, they type `/ship`.
+   Push the branch (`git push -u origin HEAD`) so the work is safe on GitHub, but don't open
+   a pull request. When the owner is happy, they type `/ship`.
 ```
 
 **.claude/skills/ship/SKILL.md**
