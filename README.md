@@ -50,6 +50,8 @@ The first `pnpm install` also downloads the Electron program (about 100 MB).
 | `docs/` | The plan, build guide, designs, feature specs and decisions. |
 | `test-data/golden/` | Real survey data with answers worked out by hand. Only the owner changes it. |
 | `scripts/` | Small helper programs, such as the licence check. |
+| `.claude/` | Claude Code's safety settings, helper agents, commands (`/new-feature`, `/ship`, `/upgrade-electron`) and hooks. |
+| `.github/` | The automatic checks GitHub runs on every pull request and on `main`, and the weekly Dependabot updates. |
 
 ## Rules for AI coding tools
 
