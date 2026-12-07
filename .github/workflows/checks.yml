@@ -50,7 +50,7 @@ jobs:
       - run: pnpm test:app
       - run: pnpm installer
       # The installer can be downloaded from the run's page on GitHub for 14 days.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fieldfare-lab-installer
           path: apps/fieldfare/release/*.exe
